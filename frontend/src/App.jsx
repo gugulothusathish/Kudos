@@ -155,9 +155,38 @@ function Dashboard({ auth, onLogout, onGenerateDemo }) {
   );
 }
 
+function Contact() {
+  return (
+    <div className="contact-section">
+      <img src="/contact.svg" alt="Get in Touch" className="contact-hero" />
+      <h2 className="contact-title">Get In Touch</h2>
+      <p className="contact-subtitle">
+        Ready to transform your ideas into reality? Let's discuss your project and explore how we can help you achieve your goals.
+      </p>
+      <div className="contact-grid">
+        <div className="contact-card">
+          <h3>Email</h3>
+          <a href="mailto:info@logicpuse.com">info@logicpuse.com</a>
+          <a href="mailto:support@logicpuse.com">support@logicpuse.com</a>
+        </div>
+        <div className="contact-card">
+          <h3>Phone</h3>
+          <a href="tel:+919876543210">+91 98765 43210</a>
+          <a href="tel:+918765432109">+91 87654 32109</a>
+        </div>
+        <div className="contact-card">
+          <h3>Address</h3>
+          <p>Tech Park, Se</p>
+        </div>
+      </div>
+    </div>
+  );
+}
+
 function App() {
   const [auth, setAuth] = useState(null);
   const [showRegister, setShowRegister] = useState(false);
+  const [showContact, setShowContact] = useState(false);
 
   // Handler for demo data generation, passed to Dashboard
   const handleGenerate = async () => {
@@ -171,8 +200,17 @@ function App() {
     <div className="app-container">
       <div className="header-row">
         <h1>Applause App</h1>
+        <div className="header-actions">
+          {showContact ? (
+            <button onClick={() => setShowContact(false)} className="btn-secondary">Back</button>
+          ) : (
+            <button onClick={() => setShowContact(true)} className="btn-contact">Contact</button>
+          )}
+        </div>
       </div>
-      {auth ? (
+      {showContact ? (
+        <Contact />
+      ) : auth ? (
         <Dashboard auth={auth} onLogout={() => setAuth(null)} onGenerateDemo={handleGenerate} />
       ) : (
         <>
